@@ -1,0 +1,30 @@
+---
+const { mensaje } = Astro.props;
+---
+
+<h2>¡Feliz 2027!</h2>
+
+<button id="boton" type="button" aria-expanded="false">
+    Mostrar felicitación
+</button>
+
+<p id="mensaje" hidden>
+    {mensaje}
+</p>
+
+<script>
+    const boton = document.getElementById('boton');
+    const mensaje = document.getElementById('mensaje');
+
+    if (boton && mensaje) {
+        boton.addEventListener('click', () => {
+            mensaje.hidden = !mensaje.hidden;
+
+            boton.textContent = mensaje.hidden
+                ? 'Mostrar felicitación'
+                : 'Ocultar felicitación';
+
+            boton.setAttribute('aria-expanded', String(!mensaje.hidden));
+        });
+    }
+</script>

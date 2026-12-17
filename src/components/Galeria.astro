@@ -1,0 +1,53 @@
+---
+import 'photoswipe/style.css';
+
+const fotos = [
+    {
+        url: "https://images.unsplash.com/photo-1733696372526-5db7ea60c4e6",
+        alt: "Adornos de Navidad"
+    },
+    {
+        url: "https://images.unsplash.com/photo-1766864498722-c9499760c901",
+        alt: "Regalo de Navidad"
+    },
+    {
+        url: "https://images.unsplash.com/photo-1545048702-79362596cdc9",
+        alt: "Decoración navideña"
+    }
+];
+---
+
+<div id="galeria">
+    {fotos.map(foto => (
+        <a href={foto.url + "?w=1200&h=900&fit=crop"}
+           data-pswp-width="1200"
+           data-pswp-height="900">
+
+            <img src={foto.url + "?w=600&h=450&fit=crop"}
+                 alt={foto.alt}>
+
+        </a>
+    ))}
+</div>
+
+<p>Pulsa en cada foto para ampliar</p>
+
+<script>
+    import PhotoSwipeLightbox from 'photoswipe/lightbox';
+
+    const galeria = new PhotoSwipeLightbox({
+        gallery: '#galeria',
+        children: 'a',
+        pswpModule: () => import('photoswipe'),
+        loop: false,
+        bgOpacity: 0.9,
+        showHideAnimationType: 'fade',
+        showAnimationDuration: 200,
+        hideAnimationDuration: 200,
+        closeTitle: 'Cerrar',
+        arrowPrevTitle: 'Anterior',
+        arrowNextTitle: 'Siguiente'
+    });
+
+    galeria.init();
+</script>
