@@ -12,6 +12,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "@fontsource/lora": "^5.3.1",
+    "@iconify-json/tabler": "^1.2.52",
+    "astro": "^7.5.2",
+    "astro-icon": "^1.2.0",
+    "photoswipe": "^5.4.4"
   }
 }
