@@ -1,0 +1,56 @@
+<button id="boton-nieve" type="button">Añadir nieve</button>
+<div id="nieve" aria-hidden="true" hidden>
+    {Array.from({ length: 90 }, () => {
+        const tamano = 2 + Math.random() * 5;
+        return (
+            <span style={{
+                left: Math.random() * 100 + '%',
+                width: tamano + 'px',
+                opacity: tamano / 8,
+                animationDuration: (16 - tamano * 1.5) + 's',
+                animationDelay: -Math.random() * 14 + 's',
+                '--deriva': (Math.random() * 100 - 50) + 'px'
+            }} />
+        );
+    })}
+</div>
+
+<script>
+    const boton = document.querySelector<HTMLButtonElement>('#boton-nieve');
+    const nieve = document.getElementById('nieve');
+
+    if (boton && nieve) {
+        boton.addEventListener('click', () => {
+            nieve.hidden = !nieve.hidden;
+            boton.textContent = nieve.hidden ? 'Añadir nieve' : 'Quitar nieve';
+        });
+    }
+</script>
+
+<style>
+    #nieve {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 10;
+    }
+
+    span {
+        position: absolute;
+        top: -8px;
+        aspect-ratio: 1;
+        background: white;
+        border-radius: 50%;
+        animation: caer linear infinite;
+    }
+
+    @keyframes caer {
+        50% { transform: translate(var(--deriva), calc(50vh + 4px)); }
+        100% { transform: translateY(calc(100vh + 8px)); }
+    }
+
+    @media (max-width: 600px) {
+        span:nth-child(even) { display: none; }
+    }
+</style>

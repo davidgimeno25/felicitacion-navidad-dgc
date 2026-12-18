@@ -30,7 +30,7 @@ h1, h2 {
     object-fit: cover;
 }
 
-#boton {
+#boton, #boton-nieve {
     background: white;
     color: #345c40;
     padding: 12px 20px;
