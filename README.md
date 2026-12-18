@@ -24,4 +24,4 @@ Para usar la tarjeta otro año, cambia el año del contador en `index.astro` y e
 
 ## Cómo ejecutarla
 
-[http://localhost:4321](http://localhost:4321)
+[Ver la felicitación de Navidad](https://davidgimeno25.github.io/felicitacion-navidad-dgc/)
