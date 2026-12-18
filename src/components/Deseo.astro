@@ -1,0 +1,52 @@
+<form id="formulario-deseo">
+    <label for="deseo">Escribe tu deseo</label>
+    <textarea id="deseo" rows="3" maxlength="300" required
+        placeholder="Para 2027 deseo…" aria-describedby="aviso"></textarea>
+    <small id="aviso">Solo tú lo verás hasta que recargues la página.</small>
+    <button type="submit">Enviar</button>
+    <p role="status"></p>
+</form>
+
+<script>
+    const formulario = document.querySelector<HTMLFormElement>('#formulario-deseo');
+    const campo = formulario?.querySelector('textarea');
+    const resultado = formulario?.querySelector('p');
+
+    if (formulario && campo && resultado) {
+        campo.addEventListener('input', () => campo.setCustomValidity(''));
+        formulario.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const deseo = campo.value.trim();
+            if (!deseo) {
+                campo.setCustomValidity('Escribe un deseo antes de enviarlo.');
+                campo.reportValidity();
+                return;
+            }
+            resultado.textContent = `Tu deseo para 2027: «${deseo}»`;
+            formulario.reset();
+        });
+    }
+</script>
+
+<style>
+    form {
+        max-width: 440px;
+        margin: 36px auto 0;
+        display: grid;
+        gap: 12px;
+    }
+    label { font-size: 1.3rem; font-weight: 600; }
+    textarea {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+        resize: vertical;
+        font: inherit;
+        border: none;
+        color: #23462d;
+    }
+    button { justify-self: center; }
+    p { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+    p:empty { display: none; }
+</style>
