@@ -24,11 +24,4 @@ Para usar la tarjeta otro año, cambia el año del contador en `index.astro` y e
 
 ## Cómo ejecutarla
 
-Con Node.js 22.23.4 o superior y npm instalados, abre una terminal en la carpeta del proyecto y ejecuta estos comandos.
-
-```bash
-npm ci
-npm run dev -- --background
-```
-
-Abre [localhost:4321](http://localhost:4321) en el navegador. Para detener el servidor, ejecuta `npm run astro -- dev stop`.
+[http://localhost:4321](http://localhost:4321)
